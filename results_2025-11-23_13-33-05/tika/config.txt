@@ -1,0 +1,7 @@
+--jvm=native-image
+--jvm-config=pgo-ee
+-J-javaagent:/home/aleksandar/bitbucket/graal-enterprise/vm-enterprise/agent-karli.jar=instr:FrameworkServlet.processRequest,begin:org/graalvm/nativeimage/GCHints.beginAllocationRegion()V,end:org/graalvm/nativeimage/GCHints.endAllocationRegion()V|instr:InvocationHandler.handle,begin:org/graalvm/nativeimage/GCHints.beginAllocationRegion()V,end:org/graalvm/nativeimage/GCHints.endAllocationRegion()V|instr:AbstractRouteMatch.execute,begin:org/graalvm/nativeimage/GCHints.beginAllocationRegion()V,end:org/graalvm/nativeimage/GCHints.endAllocationRegion()V
+-H:+EnableGCHints
+-H:+EnableGCHintsCollectionControl
+-R:+GCHintsOutlierDetection
+-R:GCHintsCodeSectionRSS=8671232
